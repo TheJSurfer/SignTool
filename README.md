@@ -17,9 +17,21 @@ A simple Windows tool that lets anyone create a self-signed certificate and digi
 
 ---
 
+## Quick Start (PowerShell)
+
+Open PowerShell and run:
+
+```powershell
+irm https://raw.githubusercontent.com/TheJSurfer/signtool/main/install.ps1 | iex
+```
+
+This downloads `signtool.bat` to `%LOCALAPPDATA%\signtool` and starts it right away. To run it again later, double-click `signtool.bat` in that folder, or just run the command again to get the latest version.
+
+---
+
 ## How to Use
 
-1. Download `SelfSign.bat`
+1. Download `signtool.bat` (or use the Quick Start command above)
 2. Double-click the file
 3. Enter your desired **Publisher / Developer Name**
 4. Paste the full path of the `.exe` file you want to sign
@@ -63,5 +75,3 @@ Use it responsibly. The developer is not responsible for any misuse.
 ## Author
 
 **Nahiyan Islam Joy**
-## Example
-
