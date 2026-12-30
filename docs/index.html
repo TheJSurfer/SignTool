@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Signer — Sign .exe files easily</title>
+<meta name="description" content="Self-Signer by Nahiyan Islam Joy: create a self-signed certificate and digitally sign any .exe file with a custom publisher name.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#30363d;
+    --text:#e6edf3; --muted:#9da7b3; --green:#3fb950; --green-bright:#56d364;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 20px 64px}
+  header{text-align:center;margin-bottom:36px}
+  h1{font-size:2.6rem;margin:0 0 8px}
+  h1 .accent{color:var(--green-bright)}
+  .tagline{color:var(--muted);font-size:1.15rem;margin:0 0 6px}
+  .author{color:var(--muted);margin:0}
+  .author strong{color:var(--text)}
+  .shot{display:block;max-width:100%;border:1px solid var(--border);border-radius:12px;margin:28px auto}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px 28px;margin:20px 0}
+  h2{margin-top:0;font-size:1.4rem}
+  .cmd{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .cmd code{flex:1;min-width:260px;background:#010409;border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-family:Consolas,"Courier New",monospace;font-size:.95rem;color:var(--green-bright);overflow-x:auto;white-space:nowrap}
+  button{background:var(--green);color:#fff;border:0;border-radius:8px;padding:0 20px;font-size:1rem;font-weight:600;cursor:pointer}
+  button:hover{background:var(--green-bright)}
+  ol,ul{padding-left:22px}
+  li{margin:6px 0}
+  code.inline{background:#010409;border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-family:Consolas,"Courier New",monospace;font-size:.92em}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 24px;list-style:none;padding:0}
+  .features li::before{content:"✓ ";color:var(--green-bright);font-weight:700}
+  .note{border-left:4px solid #d29922}
+  a{color:#58a6ff;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .repo-btn{display:inline-block;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 18px;color:var(--text);font-weight:600;margin-top:8px}
+  .repo-btn:hover{border-color:var(--green);text-decoration:none}
+  footer{text-align:center;color:var(--muted);margin-top:36px;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Self-<span class="accent">Signer</span></h1>
+    <p class="tagline">Sign <code class="inline">.exe</code> files on your PC — easily, for free.</p>
+    <p class="author">by <strong>Nahiyan Islam Joy</strong></p>
+    <a href="https://postimg.cc/QBCxwsh7"><img class="shot" src="https://i.postimg.cc/QBCxwsh7/Messenger-creation-9620F874-A54A-46A1-9F46-A395003950FF.jpg" alt="Self-Signer"></a>
+  </header>
+
+  <section>
+    <h2>Introduction</h2>
+    <p>Self-Signer is a simple Windows tool that lets anyone create a self-signed certificate and digitally sign any <code class="inline">.exe</code> file with a custom publisher name. No installation, no complicated setup — just run one command, type your publisher name, paste the path of your <code class="inline">.exe</code>, and your file is signed.</p>
+    <ul class="features">
+      <li>Completely free and easy to use</li>
+      <li>No installation required</li>
+      <li>Works with any .exe file</li>
+      <li>Creates a self-signed certificate automatically</li>
+      <li>Interactive and beginner-friendly</li>
+      <li>Clean and simple interface</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Quick Start (PowerShell)</h2>
+    <p>Open <strong>PowerShell</strong> and run this one command:</p>
+    <div class="cmd">
+      <code id="irm-cmd">irm https://raw.githubusercontent.com/TheJSurfer/signtool/main/install.ps1 | iex</code>
+      <button onclick="copyCmd(this)">Copy</button>
+    </div>
+    <p>This downloads <code class="inline">signtool.bat</code> to <code class="inline">%LOCALAPPDATA%\signtool</code> and starts it right away. Run the command again any time to get the latest version, or double-click <code class="inline">signtool.bat</code> in that folder to run it again later.</p>
+  </section>
+
+  <section>
+    <h2>How to Use</h2>
+    <ol>
+      <li>Run the Quick Start command above (or download <code class="inline">signtool.bat</code> from the repository and double-click it).</li>
+      <li>Enter your desired <strong>Publisher / Developer Name</strong>.</li>
+      <li>Paste the full path of the <code class="inline">.exe</code> file you want to sign.</li>
+      <li>Press <strong>Enter</strong>.</li>
+    </ol>
+    <p>That’s it! Your file will be signed.</p>
+    <p><strong>Example</strong></p>
+    <p>
+      Enter Publisher / Developer Name: <code class="inline">Nahiyan Islam Joy</code><br>
+      Enter full path of the .exe file: <code class="inline">C:\Users\Saiful\Desktop\MyApp.exe</code>
+    </p>
+  </section>
+
+  <section class="note">
+    <h2>Important Notes</h2>
+    <ul>
+      <li>This tool creates a <strong>self-signed</strong> certificate.</li>
+      <li>Other users’ computers will still show a SmartScreen warning — this is normal for self-signed certificates.</li>
+      <li>To make the signature trusted on your own PC, you need to manually trust the certificate.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Requirements</h2>
+    <ul>
+      <li>Windows 10 / 11</li>
+      <li>PowerShell (already included in Windows)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>GitHub Repository</h2>
+    <p>Source code, downloads and updates live on GitHub:</p>
+    <a class="repo-btn" href="https://github.com/TheJSurfer/signtool">⭐ TheJSurfer/signtool on GitHub</a>
+  </section>
+
+  <footer>
+    <p>Self-Signer by <strong>Nahiyan Islam Joy</strong> · Provided for educational and personal use only. Use it responsibly — the developer is not responsible for any misuse.</p>
+  </footer>
+
+</div>
+<script>
+function copyCmd(btn){
+  navigator.clipboard.writeText(document.getElementById('irm-cmd').textContent.trim()).then(function(){
+    btn.textContent = 'Copied!';
+    setTimeout(function(){ btn.textContent = 'Copy'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>

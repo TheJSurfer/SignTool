@@ -4,6 +4,22 @@
 
 A simple Windows tool that lets anyone create a self-signed certificate and digitally sign any `.exe` file with a custom publisher name.
 
+[![Self-Signer](https://i.postimg.cc/QBCxwsh7/Messenger-creation-9620F874-A54A-46A1-9F46-A395003950FF.jpg)](https://postimg.cc/QBCxwsh7)
+
+🌐 **Website / full instructions:** https://thejsurfer.github.io/signtool/
+
+---
+
+## ⚡ Quick Start (PowerShell)
+
+Open PowerShell and run this one command:
+
+```powershell
+irm https://raw.githubusercontent.com/TheJSurfer/signtool/main/install.ps1 | iex
+```
+
+This downloads `signtool.bat` to `%LOCALAPPDATA%\signtool` and starts it right away. To run it again later, double-click `signtool.bat` in that folder, or just run the command again to get the latest version.
+
 ---
 
 ## Features
@@ -17,25 +33,12 @@ A simple Windows tool that lets anyone create a self-signed certificate and digi
 
 ---
 
-## Quick Start (PowerShell)
-
-Open PowerShell and run:
-
-```powershell
-irm https://raw.githubusercontent.com/TheJSurfer/signtool/main/install.ps1 | iex
-```
-
-This downloads `signtool.bat` to `%LOCALAPPDATA%\signtool` and starts it right away. To run it again later, double-click `signtool.bat` in that folder, or just run the command again to get the latest version.
-
----
-
 ## How to Use
 
-1. Download `signtool.bat` (or use the Quick Start command above)
-2. Double-click the file
-3. Enter your desired **Publisher / Developer Name**
-4. Paste the full path of the `.exe` file you want to sign
-5. Press Enter
+1. Run the Quick Start command above (or download `signtool.bat` and double-click it)
+2. Enter your desired **Publisher / Developer Name**
+3. Paste the full path of the `.exe` file you want to sign
+4. Press Enter
 
 That’s it! Your file will be signed.
 
